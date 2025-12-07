@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تسجيل الدخول</title>
+<style>
+body { font-family: Arial; background:#f5f5f5; text-align:center; padding:40px; }
+input { padding:10px; width:250px; margin:10px; font-size:18px; }
+button { padding:10px 20px; font-size:18px; cursor:pointer; }
+</style>
+</head>
+
+<body>
+<h2>أهلاً بك في موقع صالة البلياردو</h2>
+<p>يرجى إدخال الاسم والرقم الجامعي</p>
+
+<input id="name" placeholder="الاسم">
+<br>
+<input id="id" placeholder="الرقم الجامعي">
+<br>
+<button onclick="login()">دخول</button>
+
+<script>
+function login() {
+    const name = document.getElementById("name").value;
+    const id = document.getElementById("id").value;
+
+    if(name.trim() === "" || id.trim() === "") {
+        alert("يرجى إدخال جميع البيانات");
+        return;
+    }
+
+    // تخزين العدّاد في LocalStorage
+    let count = localStorage.getItem("visits");
+    count = count ? Number(count) + 1 : 1;
+    localStorage.setItem("visits", count);
+
+    // الانتقال للصفحة الرئيسية
+    window.location.href = "main.html";
+}
+</script>
+
+</body>
+</html>
